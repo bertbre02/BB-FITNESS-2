@@ -7,57 +7,73 @@
 <meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href='data:application/manifest+json,{"name":"BB Fitness","short_name":"BB","start_url":".","display":"standalone","background_color":"%230A0A0A","theme_color":"%23FF6B00","icons":[{"src":"logo.png","sizes":"512x512","type":"image/png"}]}'>
 <style>
 :root {
-  --primary: #FF6B00; /* Arancione Neon */
-  --primary-glow: rgba(255, 107, 0, 0.4);
+  --neon: #FF6B00;
+  --neon-glow: rgba(255, 107, 0, 0.5);
+  --on-neon: #000;
+  --logo-hue: 0deg;
+  --primary: var(--neon);
+  --primary-glow: var(--neon-glow);
+  --onc: var(--on-neon);
   --bg: #0A0A0A;
   --card: #161616;
   --text: #F0F0F0;
   --text-mut: #999999;
   --border: #333333;
   --s1: #FF6B00; --s2: #00E5FF; --s3: #FFD600; --s4: #00E676; --s5: #D500F9; --st: #FF1744; --mb: #78909C;
-  --onc: #000;
   box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 :root[data-theme="light"] {
   --bg: #F4F4F4; --card: #FFFFFF; --text: #111111; --text-mut: #666666; --border: #DDDDDD;
-  --primary-glow: rgba(255, 107, 0, 0.2); --onc: #FFF;
+  --primary-glow: rgba(255, 107, 0, 0.35);
 }
+:root[data-neon="orange"] { --neon: #FF6B00; --neon-glow: rgba(255,107,0,0.5); --on-neon: #000; --logo-hue: 0deg; }
+:root[data-neon="green"] { --neon: #00FF66; --neon-glow: rgba(0,255,102,0.5); --on-neon: #000; --logo-hue: 119deg; }
+:root[data-neon="purple"] { --neon: #B026FF; --neon-glow: rgba(176,38,255,0.5); --on-neon: #FFF; --logo-hue: 253deg; }
+:root[data-neon="blue"] { --neon: #00C3FF; --neon-glow: rgba(0,195,255,0.5); --on-neon: #000; --logo-hue: 169deg; }
+:root[data-neon="red"] { --neon: #FF1744; --neon-glow: rgba(255,23,68,0.5); --on-neon: #FFF; --logo-hue: 323deg; }
+:root[data-neon="yellow"] { --neon: #FFD600; --neon-glow: rgba(255,214,0,0.5); --on-neon: #000; --logo-hue: 25deg; }
+:root[data-neon="pink"] { --neon: #FF00AA; --neon-glow: rgba(255,0,170,0.5); --on-neon: #FFF; --logo-hue: 295deg; }
+:root[data-neon="cyan"] { --neon: #00FFEA; --neon-glow: rgba(0,255,234,0.5); --on-neon: #000; --logo-hue: 150deg; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font: 16px/1.45 "Avenir Next", Avenir, "Trebuchet MS", system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background 0.3s; }
 h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
 a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; touch-action: manipulation; }
 input, textarea, select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; width: 100%; }
 input:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+.hid { display: none !important; }
 
-/* Header */
+/* FILTRO LOGO NEON */
+.neon-logo {
+  filter: hue-rotate(var(--logo-hue, 0deg));
+  transition: filter 0.3s ease;
+}
+
 .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 4px 20px var(--primary-glow); }
 .in { max-width: 720px; margin: 0 auto; padding: 12px 16px; }
 .brand { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.brand-logo { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: var(--primary); text-shadow: 0 0 10px var(--primary); border: 1px solid var(--primary); }
+.brand-logo { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: var(--primary); text-shadow: 0 0 10px var(--primary); border: 1px solid var(--primary); overflow: hidden; }
 .brand-text { font-size: 14px; font-weight: 800; line-height: 1.2; }
 .brand-sub { font-size: 11px; color: var(--text-mut); font-weight: 400; }
 .nav-icons { display: flex; gap: 12px; align-items: center; }
-.icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--text); transition: 0.2s; }
+.icon-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--text); transition: 0.2s; }
 .icon-btn:active { transform: scale(0.9); }
 .icon-btn.active { background: var(--primary); color: var(--onc); border-color: var(--primary); }
 
-main { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; position: relative; z-index: 1; }
-
-/* Watermark Logo */
+main { max-width: 720px; margin: 0 auto; padding: 16px 16px 140px; position: relative; z-index: 1; }
 .wm { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90vw; max-width: 500px; opacity: 0.08; z-index: 0; pointer-events: none; }
 
-/* UI Elements */
 .hero { background: var(--card); border: 1.5px solid var(--primary); border-radius: 16px; padding: 16px; position: relative; overflow: hidden; box-shadow: 0 0 30px var(--primary-glow); }
-.badge { display: inline-block; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 99px; color: var(--onc); background: var(--c, var(--primary)); margin-right: 6px; }
+.badge { display: inline-block; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 99px; color: var(--onc); background: var(--c, var(--primary)); margin-right: 6px; box-shadow: 0 0 10px var(--primary-glow); }
 .chip { font-size: 11px; border: 1px solid var(--border); padding: 2px 8px; border-radius: 9px; color: var(--text-mut); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: var(--onc); font-weight: 800; border-radius: 10px; padding: 10px 16px; font-size: 14px; margin-top: 10px; box-shadow: 0 0 15px var(--primary-glow); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--primary); color: var(--onc); font-weight: 800; border-radius: 10px; padding: 10px 16px; font-size: 14px; margin-top: 10px; box-shadow: 0 0 15px var(--primary-glow); min-height: 44px; }
 .btn.o { background: transparent; color: var(--primary); border: 1px solid var(--primary); box-shadow: none; }
-.btn.sm { padding: 6px 12px; font-size: 12px; }
+.btn.sm { padding: 6px 12px; font-size: 12px; min-height: 40px; }
 
-.row { display: flex; align-items: center; gap: 10px; padding: 12px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--c, var(--border)); border-radius: 10px; text-decoration: none; color: inherit; }
+.row { display: flex; align-items: center; gap: 10px; padding: 12px; margin-bottom: 8px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--c, var(--border)); border-radius: 10px; text-decoration: none; color: inherit; min-height: 64px; }
 .row.done { opacity: 0.5; }
 .row.done .rt { text-decoration: line-through; }
 .row.stop { background: transparent; border-style: dashed; }
@@ -65,7 +81,6 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; position: rel
 .rt { font-weight: 800; font-size: 14px; display: block; }
 .rd { font-size: 12px; color: var(--text-mut); font-weight: 700; width: 75px; }
 
-/* Timeline */
 .tl { list-style: none; padding: 0; margin: 0; position: relative; }
 .tl::before { content: ""; position: absolute; left: 48px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--primary), transparent); opacity: 0.3; }
 .st { display: grid; grid-template-columns: 38px 12px 1fr; gap: 12px; padding: 10px 0; position: relative; }
@@ -76,34 +91,37 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; position: rel
 .tt { font-weight: 800; font-size: 15px; display: block; }
 .sb { font-size: 12px; color: var(--text-mut); margin-top: 2px; display: block; }
 
-/* Form e Input */
 .ex { margin-top: 8px; background: var(--bg); border-radius: 8px; padding: 10px; border: 1px solid var(--border); }
 .ld { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
-.ld input { width: 80px; text-align: center; font-weight: 800; color: var(--primary); }
+.ld input { width: 90px; text-align: center; font-weight: 800; color: var(--primary); min-height: 44px; }
 .fl { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 11px; color: var(--text-mut); align-items: center; }
-.fl button { border: 1px solid var(--border); border-radius: 9px; padding: 2px 8px; color: var(--text); }
-.fl button.on { background: var(--primary); color: var(--onc); border-color: var(--primary); }
+.fl button { border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; color: var(--text); min-height: 44px; font-weight: 700; }
+.fl button.on { background: var(--primary); color: var(--onc); border-color: var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
 
-/* Edit Mode */
 .edit-controls { display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end; }
-.edit-controls button { padding: 4px; background: var(--border); border-radius: 6px; color: var(--text); }
+.edit-controls button { padding: 8px; background: var(--border); border-radius: 6px; color: var(--text); min-width: 36px; min-height: 36px; }
 .edit-controls button:active { background: var(--primary); color: var(--onc); }
-.add-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 12px; border: 2px dashed var(--primary); border-radius: 10px; color: var(--primary); font-weight: 800; margin-top: 10px; background: transparent; }
+.add-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px; border: 2px dashed var(--primary); border-radius: 10px; color: var(--primary); font-weight: 800; margin-top: 10px; background: transparent; min-height: 48px; }
 .save-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--border); display: flex; gap: 10px; z-index: 20; box-shadow: 0 -4px 20px rgba(0,0,0,0.5); }
 .save-bar .btn { flex: 1; margin: 0; }
 
-/* Timer Dock */
 #dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--card); border-top: 2px solid var(--primary); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 20px var(--primary-glow); }
 .dock-in { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
 .dock-in::-webkit-scrollbar { display: none; }
 #td { font-size: 24px; font-weight: 800; color: var(--primary); min-width: 65px; font-variant-numeric: tabular-nums; }
 #tl { flex: 1 1 120px; font-size: 12px; font-weight: 700; line-height: 1.2; }
-#dock button { font-size: 11px; font-weight: 800; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; color: var(--text); white-space: nowrap; }
+#dock button { font-size: 11px; font-weight: 800; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: var(--text); white-space: nowrap; min-height: 40px; }
 
-/* Print */
+:root[data-theme="light"] .hero { box-shadow: 0 0 25px var(--neon-glow), 0 0 60px var(--neon-glow); }
+:root[data-theme="light"] .btn { box-shadow: 0 0 15px var(--neon-glow), 0 0 35px var(--neon-glow); }
+:root[data-theme="light"] .badge { box-shadow: 0 0 12px var(--neon-glow); }
+:root[data-theme="light"] .top { box-shadow: 0 4px 20px var(--neon-glow); }
+:root[data-theme="light"] #dock { box-shadow: 0 -4px 20px var(--neon-glow); }
+
 @media print {
   body { background: #fff !important; color: #000 !important; font-size: 12pt; }
-  .top, #dock, .nav-icons, .edit-controls, .add-btn, .save-bar, main > .nav { display: none !important; }
+  body > *:not(#print-container) { display: none !important; }
+  #print-container { display: block !important; }
   .print-page { page-break-after: always; padding: 20px; border: 2px solid #000; margin-bottom: 20px; }
   .print-page:last-child { page-break-after: auto; }
   .print-header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px; align-items: center; }
@@ -114,13 +132,11 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; position: rel
   .print-table th, .print-table td { border: 1px solid #000; padding: 8px; text-align: left; }
   .print-table th { background: #eee; }
   .print-notes { margin-top: 20px; border-top: 1px dashed #000; padding-top: 10px; height: 80px; }
-  .hero, .row, .card { border-color: #000 !important; box-shadow: none !important; background: transparent !important; }
 }
 </style>
 </head>
 <body>
 
-<!-- Watermark Logo di Sfondo -->
 <div id="wm-logo"></div>
 
 <header class="top">
@@ -151,7 +167,6 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 16px 120px; position: rel
 <div id="print-container" style="display:none;"></div>
 
 <script>
-// --- DATI DI DEFAULT (La tua scheda originale) ---
 const DEFAULT_SEQ = "S1 S2 S3 M S4 S1 S2 S3 X X X S4 S1 S2 S3 X X X S4 S1 S2 S3 S5 T M".split(" ");
 const DEFAULT_RUN = {"28/11":[6,2],"03/12":[5,3],"10/12":[4,4],"17/12":[3,6]};
 const SES = {
@@ -164,110 +179,169 @@ const SES = {
   M: ["Riposo attivo · mobilità", "MOB", "var(--mb)"],
   X: ["STOP · riposo obbligatorio", "STOP", "var(--st)"]
 };
+const NEON_COLORS = {
+  orange: { color: "#FF6B00", glow: "rgba(255,107,0,0.5)", on: "#000", hue: "0deg" },
+  green: { color: "#00FF66", glow: "rgba(0,255,102,0.5)", on: "#000", hue: "119deg" },
+  purple: { color: "#B026FF", glow: "rgba(176,38,255,0.5)", on: "#FFF", hue: "253deg" },
+  blue: { color: "#00C3FF", glow: "rgba(0,195,255,0.5)", on: "#000", hue: "169deg" },
+  red: { color: "#FF1744", glow: "rgba(255,23,68,0.5)", on: "#FFF", hue: "323deg" },
+  yellow: { color: "#FFD600", glow: "rgba(255,214,0,0.5)", on: "#000", hue: "25deg" },
+  pink: { color: "#FF00AA", glow: "rgba(255,0,170,0.5)", on: "#FFF", hue: "295deg" },
+  cyan: { color: "#00FFEA", glow: "rgba(0,255,234,0.5)", on: "#000", hue: "150deg" }
+};
+const DEFAULT_TIMES = {
+  "Tapis · camminata veloce": 5,
+  "Mobilità Pre-Upper": 7,
+  "Mobilità Pre-Lower": 7,
+  "Mobilità": 8,
+  "Mobilità generale": 12,
+  "Camminata inclinata (LISS)": 20,
+  "Camminata facoltativa": 0,
+  "Stretching Post-Upper": 10,
+  "Stretching Post-Lower": 10,
+  "Stretching completo": 10,
+  "Defaticamento · camminata": 5
+};
 
-// Funzione per generare la struttura dati della scheda
-function getDefaultSchedule() {
-  const WD=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
-  const pad=n=>String(n).padStart(2,"0");
-  const DAYS=DEFAULT_SEQ.map((k,i)=>{
-    const d=new Date(2026,10,26+i), dd=pad(d.getDate()), mm=pad(d.getMonth()+1);
-    return { i, k, key:dd+"/"+mm, id:"d-"+dd+"-"+mm, wd:WD[d.getDay()], customExercises: null };
-  });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, "0");
+const nf = v => String(v).replace(".", ",");
+const num = v => parseFloat(String(v || "").replace(",", "."));
 
-  // Template base esercizi per tipo
-  const getBaseEx = (type) => {
-    if(type==="S1") return [
-      { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
-      { name: "Mobilità Pre-Upper", sets: "", rest: "", desc: "Circonduzioni · Wall slide 2x10 · Dislocates", time: 7, track: false },
-      { name: "Shoulder press manubri", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
-      { name: "Chest press", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
-      { name: "Alzate laterali", sets: "3x12-15", rest: "60s", desc: "", time: 7, track: true },
-      { name: "Croci ai cavi / pectoral", sets: "3x12-15", rest: "60s", desc: "", time: 7, track: true },
-      { name: "Push-down ai cavi", sets: "3x12", rest: "60s", desc: "", time: 6, track: true },
-      { name: "Plank", sets: "3x30-40s", rest: "", desc: "", time: 4, track: false },
-      { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 20, track: false },
-      { name: "Stretching Post-Upper", sets: "", rest: "", desc: "Petto · Dorsali · Deltoide post.", time: 10, track: false }
-    ];
-    if(type==="S2") return [
-      { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
-      { name: "Mobilità Pre-Upper", sets: "", rest: "", desc: "Cat-camel · Rotazioni toraciche", time: 7, track: false },
-      { name: "Lat machine presa larga", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
-      { name: "Pulley / rematore ai cavi", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
-      { name: "Reverse pec deck", sets: "3x12-15", rest: "60s", desc: "", time: 7, track: true },
-      { name: "Face pull ai cavi", sets: "3x15", rest: "60s", desc: "", time: 6, track: true },
-      { name: "Curl con manubri", sets: "3x12", rest: "60s", desc: "", time: 6, track: true },
-      { name: "Crunch", sets: "3x15", rest: "", desc: "", time: 4, track: false },
-      { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 20, track: false },
-      { name: "Stretching Post-Upper", sets: "", rest: "", desc: "Dorsali · Deltoide post.", time: 10, track: false }
-    ];
-    if(type==="S3" || type==="T") {
-      // Trova la data corrispondente per capire se è un run o test
-      const d = DAYS.find(x => x.k === type);
-      let runDesc = "Zona 2 · tapis 1% o esterno", runTime = 20;
-      if(type==="S3" && DEFAULT_RUN[d.key]) {
-        const [n,r] = DEFAULT_RUN[d.key];
-        runDesc = `${n} × (${r} min corsa + 2 min cammino)`;
-        runTime = n * (r + 2);
-      }
-      return [
-        { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
-        { name: "Mobilità Pre-Lower", sets: "", rest: "", desc: "Leg swing · World's Greatest Stretch", time: 7, track: false },
-        { name: type==="T" ? "TEST · corsa lenta continua" : "Corsa a intervalli", sets: type==="T" ? "20-25 min" : "", rest: "", desc: runDesc, time: runTime, track: false, isRun: type },
-        { name: "Defaticamento · camminata", sets: "", rest: "", desc: "", time: 5, track: false },
-        { name: "Stretching Post-Lower", sets: "", rest: "", desc: "Quadricipiti · Femorali · Polpacci", time: 10, track: false }
-      ];
+function getBaseEx(type, dayKey) {
+  if(type==="S1") return [
+    { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
+    { name: "Mobilità Pre-Upper", sets: "", rest: "", desc: "Circonduzioni · Wall slide 2x10 · Dislocates", time: 7, track: false },
+    { name: "Shoulder press manubri", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
+    { name: "Chest press", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
+    { name: "Alzate laterali", sets: "3x12-15", rest: "60s", desc: "", time: 7, track: true },
+    { name: "Croci ai cavi / pectoral", sets: "3x12-15", rest: "60s", desc: "", time: 7, track: true },
+    { name: "Push-down ai cavi", sets: "3x12", rest: "60s", desc: "", time: 6, track: true },
+    { name: "Plank", sets: "3x30-40s", rest: "", desc: "", time: 4, track: false },
+    { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 20, track: false },
+    { name: "Stretching Post-Upper", sets: "", rest: "", desc: "Petto · Dorsali · Deltoide post.", time: 10, track: false }
+  ];
+  if(type==="S2") return [
+    { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
+    { name: "Mobilità Pre-Upper", sets: "", rest: "", desc: "Cat-camel · Rotazioni toraciche", time: 7, track: false },
+    { name: "Lat machine presa larga", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
+    { name: "Pulley / rematore ai cavi", sets: "3x10-12", rest: "90s", desc: "", time: 9, track: true },
+    { name: "Reverse pec deck", sets: "3x12-15", rest: "60s", desc: "", time: 7, track: true },
+    { name: "Face pull ai cavi", sets: "3x15", rest: "60s", desc: "", time: 6, track: true },
+    { name: "Curl con manubri", sets: "3x12", rest: "60s", desc: "", time: 6, track: true },
+    { name: "Crunch", sets: "3x15", rest: "", desc: "", time: 4, track: false },
+    { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 20, track: false },
+    { name: "Stretching Post-Upper", sets: "", rest: "", desc: "Dorsali · Deltoide post.", time: 10, track: false }
+  ];
+  if(type==="S3" || type==="T") {
+    let runDesc = "Zona 2 · tapis 1% o esterno", runTime = 20;
+    if(type==="S3" && DEFAULT_RUN[dayKey]) {
+      const [n,r] = DEFAULT_RUN[dayKey];
+      runDesc = `${n} × (${r} min corsa + 2 min cammino)`;
+      runTime = n * (r + 2);
     }
-    if(type==="S4") return [
+    return [
       { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
-      { name: "Mobilità", sets: "", rest: "", desc: "Wall slide 2x10 · Glute bridge 2x12", time: 8, track: false },
-      { name: "Alzate laterali ai cavi", sets: "4x12-15", rest: "60s", desc: "", time: 9, track: true },
-      { name: "Lento avanti con manubri", sets: "3x10", rest: "90s", desc: "", time: 8, track: true },
-      { name: "Panca inclinata con manubri", sets: "3x10", rest: "90s", desc: "", time: 8, track: true },
-      { name: "Leg press leggera", sets: "3x12-15", rest: "", desc: "Mai a cedimento", time: 7, track: true },
-      { name: "Leg curl da seduto", sets: "2x12-15", rest: "", desc: "", time: 5, track: true },
-      { name: "Dead bug / crunch ai cavi", sets: "3x12", rest: "", desc: "", time: 5, track: false },
-      { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 20, track: false },
-      { name: "Stretching completo", sets: "", rest: "", desc: "30s per lato", time: 10, track: false }
+      { name: "Mobilità Pre-Lower", sets: "", rest: "", desc: "Leg swing · World's Greatest Stretch", time: 7, track: false },
+      { name: type==="T" ? "TEST · corsa lenta continua" : "Corsa a intervalli", sets: type==="T" ? "20-25 min" : "", rest: "", desc: runDesc, time: runTime, track: false, isRun: type },
+      { name: "Defaticamento · camminata", sets: "", rest: "", desc: "", time: 5, track: false },
+      { name: "Stretching Post-Lower", sets: "", rest: "", desc: "Quadricipiti · Femorali · Polpacci", time: 10, track: false }
     ];
-    if(type==="S5") return [
-      { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
-      { name: "Mobilità Pre-Upper", sets: "", rest: "", desc: "Circonduzioni · 10 squat", time: 7, track: false },
-      { name: "Circuito · 2 giri leggeri", sets: "", rest: "", desc: "45s lavoro / 30s pausa", time: 15, track: false },
-      { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 25, track: false },
-      { name: "Stretching completo", sets: "", rest: "", desc: "30s ciascuno", time: 10, track: false }
-    ];
-    if(type==="M") return [
-      { name: "Mobilità generale", sets: "", rest: "", desc: "Cat-camel · Child pose", time: 12, track: false },
-      { name: "Camminata facoltativa", sets: "", rest: "", desc: "8.000-10.000 passi", time: 0, track: false }
-    ];
-    return [];
-  };
-
-  DAYS.forEach(d => { d.exercises = getBaseEx(d.k); });
-  return DAYS;
+  }
+  if(type==="S4") return [
+    { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
+    { name: "Mobilità", sets: "", rest: "", desc: "Wall slide 2x10 · Glute bridge 2x12", time: 8, track: false },
+    { name: "Alzate laterali ai cavi", sets: "4x12-15", rest: "60s", desc: "", time: 9, track: true },
+    { name: "Lento avanti con manubri", sets: "3x10", rest: "90s", desc: "", time: 8, track: true },
+    { name: "Panca inclinata con manubri", sets: "3x10", rest: "90s", desc: "", time: 8, track: true },
+    { name: "Leg press leggera", sets: "3x12-15", rest: "", desc: "Mai a cedimento", time: 7, track: true },
+    { name: "Leg curl da seduto", sets: "2x12-15", rest: "", desc: "", time: 5, track: true },
+    { name: "Dead bug / crunch ai cavi", sets: "3x12", rest: "", desc: "", time: 5, track: false },
+    { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 20, track: false },
+    { name: "Stretching completo", sets: "", rest: "", desc: "30s per lato", time: 10, track: false }
+  ];
+  if(type==="S5") return [
+    { name: "Tapis · camminata veloce", sets: "", rest: "", desc: "", time: 5, track: false },
+    { name: "Mobilità Pre-Upper", sets: "", rest: "", desc: "Circonduzioni · 10 squat", time: 7, track: false },
+    { name: "Circuito · 2 giri leggeri", sets: "", rest: "", desc: "45s lavoro / 30s pausa", time: 15, track: false },
+    { name: "Camminata inclinata (LISS)", sets: "", rest: "", desc: "", time: 25, track: false },
+    { name: "Stretching completo", sets: "", rest: "", desc: "30s ciascuno", time: 10, track: false }
+  ];
+  if(type==="M") return [
+    { name: "Mobilità generale", sets: "", rest: "", desc: "Cat-camel · Child pose", time: 12, track: false },
+    { name: "Camminata facoltativa", sets: "", rest: "", desc: "8.000-10.000 passi", time: 0, track: false }
+  ];
+  return [];
 }
 
-// --- STATO GLOBALE E STORAGE ---
+function getDefaultSchedule() {
+  const WD=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+  return DEFAULT_SEQ.map((k,i)=>{
+    const d=new Date(2026,10,26+i), dd=pad(d.getDate()), mm=pad(d.getMonth()+1);
+    const day = { i, k, key:dd+"/"+mm, id:"d-"+dd+"-"+mm, wd:WD[d.getDay()], customExercises: null };
+    day.exercises = getBaseEx(k, day.key);
+    return day;
+  });
+}
+
 let state = {
-  schedule: [], // I giorni
-  history: {},  // Storico kg
-  globalWeights: [], // Esercizi generali
-  settings: { theme: "dark", brand: "BB Fitness", gym: "La mia palestra", timers: [30, 60, 90, 120] }
+  version: 2,
+  schedule: [],
+  history: {},
+  globalWeights: [],
+  settings: {
+    theme: "dark",
+    brand: "BB Fitness",
+    gym: "La mia palestra",
+    timers: [30, 60, 90, 120],
+    neonColor: "orange",
+    soundOn: true,
+    vibrateOn: true,
+    notifyOn: true
+  }
 };
 let isEditing = false;
 let editDraft = null;
+
+function migrateState() {
+  if((state.version || 0) >= 2) return;
+  state.schedule.forEach(d => {
+    (d.exercises || []).forEach(ex => {
+      if((ex.time === undefined || ex.time === null) && DEFAULT_TIMES[ex.name] !== undefined) {
+        ex.time = DEFAULT_TIMES[ex.name];
+      }
+      if(ex.isRun === "S3" && DEFAULT_RUN[d.key]) {
+        const [n, r] = DEFAULT_RUN[d.key];
+        const expectedDesc = `${n} × (${r} min corsa + 2 min cammino)`;
+        if(ex.desc && /^\d+ × \(\d+ min corsa/.test(ex.desc)) {
+          ex.desc = expectedDesc;
+          ex.time = n * (r + 2);
+        }
+      }
+    });
+  });
+  state.version = 2;
+  saveState();
+}
 
 function loadState() {
   try {
     const s = localStorage.getItem("gt-state-v2");
     if(s) {
       state = JSON.parse(s);
-      // Retrocompatibilità / sicurezza
+      if(!state.settings) state.settings = {};
       if(!state.settings.timers) state.settings.timers = [30, 60, 90, 120];
+      if(!state.settings.neonColor) state.settings.neonColor = "orange";
+      if(state.settings.soundOn === undefined) state.settings.soundOn = true;
+      if(state.settings.vibrateOn === undefined) state.settings.vibrateOn = true;
+      if(state.settings.notifyOn === undefined) state.settings.notifyOn = true;
       if(!state.globalWeights) state.globalWeights = [];
       if(!state.history) state.history = {};
+      if(!state.version) state.version = 0;
+      migrateState();
     } else {
       state.schedule = getDefaultSchedule();
+      state.version = 2;
       saveState();
     }
   } catch(e) {
@@ -279,123 +353,169 @@ function saveState() {
 }
 loadState();
 
-// --- UTILITY ---
 const app = document.getElementById("app");
 const dock = document.getElementById("dock");
-const pad = n => String(n).padStart(2, "0");
-const nf = v => String(v).replace(".", ",");
-const num = v => parseFloat(String(v || "").replace(",", "."));
 
-// --- RENDER HEADER ---
+function applyNeon(name) {
+  const c = NEON_COLORS[name] || NEON_COLORS.orange;
+  document.documentElement.style.setProperty("--neon", c.color);
+  document.documentElement.style.setProperty("--neon-glow", c.glow);
+  document.documentElement.style.setProperty("--on-neon", c.on);
+  document.documentElement.style.setProperty("--logo-hue", c.hue || "0deg");
+  document.documentElement.setAttribute("data-neon", name);
+}
+
 function renderHeader() {
   document.documentElement.setAttribute("data-theme", state.settings.theme);
+  applyNeon(state.settings.neonColor || "orange");
   document.getElementById("brand-name").textContent = state.settings.brand;
   document.getElementById("brand-sub").textContent = state.settings.gym;
   
-  // Logo: usa immagine se esiste, altrimenti testo BB
   const logoCont = document.getElementById("logo-container");
-  if(logoCont.innerHTML === "BB") {
+  if(!logoCont.querySelector('img') && logoCont.innerHTML === "BB") {
     const img = new Image();
     img.src = "logo.png";
-    img.onload = () => { logoCont.innerHTML = `<img src="logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`; logoCont.style.border = "none"; };
+    img.onload = () => { 
+      logoCont.innerHTML = `<img src="logo.png" class="neon-logo" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`; 
+      logoCont.style.border = "none"; 
+    };
   }
   
-  // Watermark
-  document.getElementById("wm-logo").innerHTML = `<img src="logo.png" class="wm" onerror="this.outerHTML='<div class=\\'wm\\' style=\\'font-size:30vw;font-weight:900;color:var(--primary);opacity:0.05;text-align:center;line-height:1;\\'>BB</div>'">`;
+  document.getElementById("wm-logo").innerHTML = `<img src="logo.png" class="neon-logo wm" loading="lazy" onerror="this.outerHTML='<div class=\\'wm\\' style=\\'font-size:30vw;font-weight:900;color:var(--primary);opacity:0.05;text-align:center;line-height:1;\\'>BB</div>'">`;
 
-  // Pulsante Tema
   document.getElementById("btn-theme").onclick = () => {
     state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
     saveState(); renderHeader(); if(app.innerHTML) route();
   };
 }
 
-// --- HOME ---
+function getLastKg(dayId, exName) {
+  const day = state.schedule.find(d => d.id === dayId);
+  if(!day) return null;
+  const prevs = state.schedule
+    .filter(d => d.i < day.i)
+    .map(d => ({ d, h: state.history[`${d.id}-${exName}`] }))
+    .filter(x => x.h && x.h.kg !== "" && x.h.kg !== undefined && x.h.kg !== null)
+    .sort((a, b) => b.d.i - a.d.i);
+  return prevs.length ? prevs[0].h.kg : null;
+}
+function getLastSetsDone(dayId, exName) {
+  const day = state.schedule.find(d => d.id === dayId);
+  if(!day) return null;
+  const prevs = state.schedule
+    .filter(d => d.i < day.i)
+    .map(d => ({ d, h: state.history[`${d.id}-${exName}`] }))
+    .filter(x => x.h && x.h.setsDone !== undefined && x.h.setsDone !== null)
+    .sort((a, b) => b.d.i - a.d.i);
+  return prevs.length ? prevs[0].h.setsDone : null;
+}
+function getFlag(dayId, exName, currentKg) {
+  const day = state.schedule.find(d => d.id === dayId);
+  if(!day) return "";
+  const prevs = state.schedule
+    .filter(d => d.i < day.i)
+    .map(d => ({ d, h: state.history[`${d.id}-${exName}`] }))
+    .filter(x => x.h && x.h.kg !== "" && x.h.kg !== undefined && x.h.kg !== null)
+    .sort((a, b) => b.d.i - a.d.i);
+  if(currentKg) {
+    if(prevs.length >= 1) {
+      const last = num(prevs[0].h.kg);
+      const curr = num(currentKg);
+      if(!isNaN(last) && !isNaN(curr)) {
+        const diff = curr - last;
+        if(diff === 0) return "= invariato";
+        return (diff > 0 ? "+" : "−") + nf(Math.abs(diff)) + " kg";
+      }
+    }
+  } else if(prevs.length >= 2) {
+    const last = num(prevs[0].h.kg);
+    const prev = num(prevs[1].h.kg);
+    if(!isNaN(last) && !isNaN(prev)) {
+      const diff = last - prev;
+      if(diff === 0) return "= invariato";
+      return (diff > 0 ? "+" : "−") + nf(Math.abs(diff)) + " kg";
+    }
+  }
+  return "";
+}
+
 function renderHome() {
   if(dock) dock.className = "hid";
   const todayIdx = Math.floor((new Date() - new Date(2026, 10, 26)) / 864e5);
-  
   let html = `
     <div class="hero" style="margin-bottom: 20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h2 style="font-size:22px;">Il mio Programma</h2>
-        <button class="btn sm" id="btn-print" style="margin:0;"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin-right:4px;"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Stampa</button>
+        <button class="btn sm" id="btn-print" style="margin:0;">Stampa</button>
       </div>
-      <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
-        <select id="print-week" style="width:auto; padding:4px 8px; font-size:12px;">
+      <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+        <select id="print-week" style="width:auto; padding:6px 8px; font-size:12px;">
           <option value="1">Settimana 1 (26/11 - 02/12)</option>
           <option value="2">Settimana 2 (03/12 - 09/12)</option>
           <option value="3">Settimana 3 (10/12 - 16/12)</option>
           <option value="4">Settimana 4 (17/12 - 20/12)</option>
         </select>
+        <button class="btn sm" id="btn-new-cycle" style="margin:0;">+ Nuovo ciclo</button>
       </div>
-      <p class="mut" style="font-size:12px; margin:0;">Tocca la matita per modificare la scheda. Usa il selettore per stampare la settimana.</p>
+      <p style="font-size:12px; color:var(--text-mut); margin:0;">Tocca la matita per modificare la scheda. Usa il selettore per stampare la settimana.</p>
     </div>
-
-    <h3 class="sec">Calendario <button class="icon-btn" id="btn-edit-home" style="float:right; width:28px; height:28px; margin-top:-4px;">✏️</button></h3>
+    <h3 style="margin:16px 0 8px;">Calendario <button class="icon-btn" id="btn-edit-home" style="float:right; width:32px; height:32px; margin-top:-4px;">✏️</button></h3>
   `;
-
   html += state.schedule.map((d, i) => {
     const s = SES[d.k];
     const isDone = state.settings[`done-${d.id}`] || false;
     const isToday = i === todayIdx;
+    const totalTime = (d.exercises || []).reduce((sum, ex) => sum + (ex.time || 0), 0);
     return `
-      <div class="row ${d.k==="X"?"stop":""} ${isDone?"done":""}" style="--c:${s[2]}">
-        <span class="rd">${d.wd.slice(0,3)} ${d.key}</span>
+      <a class="row ${d.k==="X"?"stop":""} ${isDone?"done":""}" style="--c:${s[2]}" href="#day-${d.id}">
+        <span class="rd">${esc(d.wd.slice(0,3))} ${esc(d.key)}</span>
         <div class="row-info">
-          <span class="rt">${s[0]}</span>
-          <span style="font-size:11px; color:var(--text-mut);">${isToday?"Oggi":""}</span>
+          <span class="rt">${esc(s[0])}</span>
+          <span style="font-size:11px; color:var(--text-mut);">${isToday?"Oggi · ":""}${totalTime ? "≈ "+totalTime+" min" : ""}</span>
         </div>
-        <span class="badge">${isDone?"✓ ":""}${s[1]}</span>
-        <a href="#day-${d.id}" class="icon-btn" style="margin-left:8px;">›</a>
-      </div>
+        <span class="badge">${isDone?"✓ ":""}${esc(s[1])}</span>
+      </a>
     `;
   }).join("");
-
   app.innerHTML = html;
-
-  // Eventi Home
   document.getElementById("btn-edit-home").onclick = () => {
     isEditing = true;
     editDraft = JSON.parse(JSON.stringify(state.schedule));
     renderHomeEdit();
   };
-  
   document.getElementById("btn-print").onclick = () => {
     const week = document.getElementById("print-week").value;
     generatePrint(week);
   };
+  document.getElementById("btn-new-cycle").onclick = addNewCycle;
 }
 
-// --- HOME EDIT MODE ---
 function renderHomeEdit() {
   let html = `
     <div class="hero" style="border-color: var(--primary); margin-bottom: 20px;">
       <h2 style="font-size:20px; margin-bottom:10px;">Modifica Calendario</h2>
-      <p class="mut" style="font-size:12px;">Cambia il tipo di seduta o le date per ogni giorno. Salva in basso.</p>
+      <p style="font-size:12px; color:var(--text-mut);">Cambia il tipo di seduta o le date per ogni giorno. Salva in basso.</p>
     </div>
-    <div style="margin-bottom: 80px;">
+    <div style="margin-bottom: 100px;">
   `;
-  
   editDraft.forEach((d, i) => {
     html += `
-      <div class="row" style="flex-wrap:wrap; gap:8px; border-left-color:var(--primary);">
+      <div class="row" style="flex-wrap:wrap; gap:8px; border-left-color:var(--primary); align-items:stretch;">
         <div style="flex:1; min-width:120px;">
-          <input type="text" value="${d.key}" onchange="editDraft[${i}].key=this.value" placeholder="Data (es. 26/11)" style="font-weight:800; font-size:14px; padding:4px;">
-          <input type="text" value="${d.wd}" onchange="editDraft[${i}].wd=this.value" placeholder="Giorno" style="font-size:12px; margin-top:4px; padding:4px;">
+          <input type="text" value="${esc(d.key)}" onchange="editDraft[${i}].key=this.value" placeholder="Data (es. 26/11)" style="font-weight:800; font-size:14px; padding:6px;">
+          <input type="text" value="${esc(d.wd)}" onchange="editDraft[${i}].wd=this.value" placeholder="Giorno" style="font-size:12px; margin-top:4px; padding:6px;">
         </div>
         <div style="flex:1; min-width:120px;">
-          <select onchange="editDraft[${i}].k=this.value" style="padding:4px;">
-            ${Object.keys(SES).map(k => `<option value="${k}" ${d.k===k?"selected":""}>${SES[k][0]} (${k})</option>`).join("")}
+          <select onchange="changeDayType(${i}, this.value)" style="padding:8px;">
+            ${Object.keys(SES).map(k => `<option value="${k}" ${d.k===k?"selected":""}>${esc(SES[k][0])} (${k})</option>`).join("")}
           </select>
         </div>
         <div style="width:100%; display:flex; justify-content:flex-end; margin-top:4px;">
-          <a href="#edit-ex-${d.id}" class="btn o sm" style="margin:0;">Modifica Esercizi</a>
+          <a href="#edit-ex-${d.id}" class="btn o sm" style="margin:0;" onclick="startEditDay('${d.id}')">Modifica Esercizi</a>
         </div>
       </div>
     `;
   });
-  
   html += `</div>
     <div class="save-bar">
       <button class="btn o" onclick="cancelEdit()">Annulla</button>
@@ -405,90 +525,129 @@ function renderHomeEdit() {
   app.innerHTML = html;
 }
 
-// --- DAY VIEW ---
+window.changeDayType = (i, newType) => {
+  const d = editDraft[i];
+  d.k = newType;
+  if(newType === "X") {
+    d.exercises = [];
+  } else {
+    const template = state.schedule.find(x => x.k === newType);
+    if(template) {
+      d.exercises = JSON.parse(JSON.stringify(template.exercises));
+    } else {
+      d.exercises = getBaseEx(newType, d.key);
+    }
+  }
+  renderHomeEdit();
+};
+
+window.startEditDay = (id) => {
+  isEditing = true;
+  const d = state.schedule.find(x => x.id === id) || editDraft.find(x => x.id === id);
+  if(d) {
+    editDraft = JSON.parse(JSON.stringify(d.exercises));
+    renderDayEdit(d);
+  }
+};
+
 function renderDay(id) {
   const d = state.schedule.find(x => x.id === id);
   if (!d) return renderHome();
-  
   const s = SES[d.k];
   const isDone = state.settings[`done-${d.id}`] || false;
-  
+  (d.exercises || []).forEach(ex => {
+    if(ex.track) {
+      const key = `${d.id}-${ex.name}`;
+      const savedKg = state.history[key]?.kg;
+      const lastKg = getLastKg(d.id, ex.name);
+      if((savedKg === undefined || savedKg === "") && lastKg !== null) {
+        if(!state.history[key]) state.history[key] = { kg: "", feel: "", setsDone: null };
+        state.history[key].kg = lastKg;
+      }
+    }
+  });
+  saveState();
+  showDock(); renderDock();
+
   let html = `
-    <div class="nav" style="margin-bottom:16px;">
+    <div class="nav" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
       <a href="#home" style="color:var(--primary); font-weight:800;">← Home</a>
       <button class="icon-btn" id="btn-edit-day">✏️</button>
     </div>
-    <div class="dh" style="--c:${s[2]}; border-left: 4px solid ${s[2]}; padding-left:12px; margin-bottom:16px;">
-      <span class="badge">${s[1]}</span>
-      <h2 style="font-size:22px; margin-top:4px;">${d.wd} ${d.key} · ${s[0]}</h2>
+    <div style="--c:${s[2]}; border-left: 4px solid ${s[2]}; padding-left:12px; margin-bottom:16px;">
+      <span class="badge" style="--c:${s[2]}">${esc(s[1])}</span>
+      <h2 style="font-size:22px; margin-top:4px;">${esc(d.wd)} ${esc(d.key)} · ${esc(s[0])}</h2>
     </div>
     <ul class="tl" style="--c:${s[2]}">
   `;
-
   let currentTime = 0;
-  d.exercises.forEach((ex, idx) => {
-    const exId = `${d.id}-${idx}`;
-    const kg = state.history[`${d.id}-${ex.name}`]?.kg || "";
-    const feel = state.history[`${d.id}-${ex.name}`]?.feel || "";
-    const setsDone = state.history[`${d.id}-${ex.name}`]?.setsDone;
-    
+  (d.exercises || []).forEach((ex, idx) => {
+    const key = `${d.id}-${ex.name}`;
+    const savedKg = state.history[key]?.kg;
+    const lastKg = getLastKg(d.id, ex.name);
+    const displayKg = savedKg !== undefined && savedKg !== "" ? savedKg : (lastKg || "");
+    const feel = state.history[key]?.feel || "";
+    const currentSetsDone = state.history[key]?.setsDone;
+    const lastSetsDone = getLastSetsDone(d.id, ex.name);
+    const displaySetsDone = (currentSetsDone !== undefined && currentSetsDone !== null) ? currentSetsDone : lastSetsDone;
+    const flag = getFlag(d.id, ex.name, displayKg);
+    const exNameJs = esc(JSON.stringify(ex.name));
     html += `
-      <li class="st" data-exid="${exId}">
+      <li class="st" data-exid="${d.id}-${idx}">
         <span class="tm">${ex.time ? Math.floor(currentTime/60)+":"+pad(currentTime%60) : ""}</span>
         <span class="dot"></span>
         <div>
-          <span class="tt">${ex.name}</span>
-          <span class="sb">${[ex.sets, ex.rest ? "rec "+ex.rest : "", ex.desc].filter(Boolean).join(" · ")}</span>
+          <span class="tt">${esc(ex.name)}</span>
+          <span class="sb">${esc([ex.sets, ex.rest ? "rec "+ex.rest : "", ex.desc].filter(Boolean).join(" · "))}</span>
           ${ex.track ? `
             <div class="ex">
               <div class="ld">
-                <input type="number" placeholder="kg" value="${kg}" onchange="updateHistory('${d.id}', '${ex.name.replace(/'/g, "\\'")}', 'kg', this.value)">
-                <span style="font-size:12px; font-weight:800; color:var(--primary);">${getDelta(d.id, ex.name, kg)}</span>
+                <input type="number" placeholder="kg" value="${esc(displayKg)}" onchange="updateHistory('${d.id}', ${exNameJs}, 'kg', this.value)">
+                <span style="font-size:12px; font-weight:800; color:var(--primary);">${esc(flag)}</span>
               </div>
               <div class="fl">
                 <span>Sentito:</span>
-                <button class="${feel==='L'?'on':''}" onclick="updateHistory('${d.id}', '${ex.name.replace(/'/g, "\\'")}', 'feel', 'L')">Leggero</button>
-                <button class="${feel==='G'?'on':''}" onclick="updateHistory('${d.id}', '${ex.name.replace(/'/g, "\\'")}', 'feel', 'G')">Giusto</button>
-                <button class="${feel==='P'?'on':''}" onclick="updateHistory('${d.id}', '${ex.name.replace(/'/g, "\\'")}', 'feel', 'P')">Pesante</button>
+                <button class="${feel==='L'?'on':''}" onclick="updateHistory('${d.id}', ${exNameJs}, 'feel', 'L')">Leggero</button>
+                <button class="${feel==='G'?'on':''}" onclick="updateHistory('${d.id}', ${exNameJs}, 'feel', 'G')">Giusto</button>
+                <button class="${feel==='P'?'on':''}" onclick="updateHistory('${d.id}', ${exNameJs}, 'feel', 'P')">Pesante</button>
               </div>
               <div class="fl">
-                <span>Serie chiuse:</span>
-                <button class="${setsDone===true?'on':''}" onclick="updateHistory('${d.id}', '${ex.name.replace(/'/g, "\\'")}', 'setsDone', true)">Sì</button>
-                <button class="${setsDone===false?'on':''}" onclick="updateHistory('${d.id}', '${ex.name.replace(/'/g, "\\'")}', 'setsDone', false)">No</button>
+                <span>Serie chiuse questa volta?</span>
+                <button class="${displaySetsDone===true?'on':''}" onclick="updateHistory('${d.id}', ${exNameJs}, 'setsDone', true)">Sì</button>
+                <button class="${displaySetsDone===false?'on':''}" onclick="updateHistory('${d.id}', ${exNameJs}, 'setsDone', false)">No</button>
               </div>
             </div>
           ` : ""}
-          ${ex.isRun ? `<button class="btn o sm" onclick="startRunTimer('${ex.isRun}', '${d.key}')">Avvia Timer</button>` : ""}
+          <div class="fl">
+            ${ex.isRun ? `<button class="btn o sm" onclick="startRunTimer('${ex.isRun}', '${esc(d.key)}')">Avvia Timer</button>` : ""}
+            ${ex.rest ? `<button class="btn o sm" onclick="startSimpleTimer(${parseInt(ex.rest) || 60})">⏱ ${esc(ex.rest)}</button>` : ""}
+          </div>
         </div>
       </li>
     `;
     if(ex.time) currentTime += ex.time;
   });
-
   html += `</ul>
     <div style="text-align:center; margin-top:20px;">
       <button class="btn ${isDone ? 'o' : ''}" onclick="toggleDone('${d.id}')">${isDone ? 'Seduta Completata ✓' : 'Segna come Completata'}</button>
     </div>
   `;
-
   app.innerHTML = html;
   document.getElementById("btn-edit-day").onclick = () => {
     isEditing = true;
-    editDraft = JSON.parse(JSON.stringify(d.exercises));
+    editDraft = JSON.parse(JSON.stringify(d.exercises || []));
     renderDayEdit(d);
   };
 }
 
-// --- DAY EDIT MODE ---
 function renderDayEdit(d) {
   let html = `
-    <div class="nav" style="margin-bottom:16px;">
+    <div class="nav" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
       <a href="#day-${d.id}" style="color:var(--primary); font-weight:800;" onclick="cancelEdit()">← Annulla</a>
       <h2 style="font-size:16px;">Modifica Esercizi</h2>
     </div>
-    <div style="margin-bottom: 80px;">
+    <div style="margin-bottom: 100px;">
   `;
-
   editDraft.forEach((ex, i) => {
     html += `
       <div class="card" style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:var(--card);">
@@ -500,22 +659,21 @@ function renderDayEdit(d) {
             <button onclick="removeEx(${i})" style="color:var(--st);">✕</button>
           </div>
         </div>
-        <input type="text" value="${ex.name}" onchange="editDraft[${i}].name=this.value" placeholder="Nome Esercizio / Macchinario" style="font-weight:800; margin-bottom:6px;">
+        <input type="text" value="${esc(ex.name)}" onchange="editDraft[${i}].name=this.value" placeholder="Nome Esercizio / Macchinario" style="font-weight:800; margin-bottom:6px;">
         <div style="display:flex; gap:8px; margin-bottom:6px;">
-          <input type="text" value="${ex.sets}" onchange="editDraft[${i}].sets=this.value" placeholder="Serie e Rip (es. 3x10)" style="flex:1;">
-          <input type="text" value="${ex.rest}" onchange="editDraft[${i}].rest=this.value" placeholder="Recupero (es. 90s)" style="flex:1;">
+          <input type="text" value="${esc(ex.sets)}" onchange="editDraft[${i}].sets=this.value" placeholder="Serie e Rip (es. 3x10)" style="flex:1;">
+          <input type="text" value="${esc(ex.rest)}" onchange="editDraft[${i}].rest=this.value" placeholder="Recupero (es. 90s)" style="flex:1;">
         </div>
-        <input type="text" value="${ex.desc || ''}" onchange="editDraft[${i}].desc=this.value" placeholder="Note / Dettagli" style="margin-bottom:6px; font-size:12px;">
+        <input type="text" value="${esc(ex.desc || '')}" onchange="editDraft[${i}].desc=this.value" placeholder="Note / Dettagli" style="margin-bottom:6px; font-size:12px;">
         <div style="display:flex; gap:10px; align-items:center; font-size:12px; color:var(--text-mut);">
-          <label>Durata (min): <input type="number" value="${ex.time || 0}" onchange="editDraft[${i}].time=+this.value" style="width:60px;"></label>
+          <label>Durata (min): <input type="number" value="${ex.time || 0}" onchange="editDraft[${i}].time=+this.value" style="width:70px;"></label>
           <label><input type="checkbox" ${ex.track?'checked':''} onchange="editDraft[${i}].track=this.checked"> Traccia kg</label>
         </div>
       </div>
     `;
   });
-
   html += `
-    <button class="add-btn" onclick="addEx()">+ Aggiungi Esercizio</button>
+    <button class="add-btn" onclick="addEx('${d.id}')">+ Aggiungi Esercizio</button>
     </div>
     <div class="save-bar">
       <button class="btn o" onclick="cancelEdit()">Annulla</button>
@@ -525,66 +683,174 @@ function renderDayEdit(d) {
   app.innerHTML = html;
 }
 
-// --- GLOBAL FUNCTIONS ---
 window.cancelEdit = () => { isEditing = false; editDraft = null; route(); };
 window.saveScheduleEdit = () => { state.schedule = editDraft; saveState(); isEditing = false; route(); };
 window.saveDayEdit = (id) => {
   const d = state.schedule.find(x => x.id === id);
-  d.exercises = editDraft;
-  saveState(); isEditing = false; renderDay(id);
+  if(!d) return;
+  const oldExercises = JSON.parse(JSON.stringify(d.exercises || []));
+  const oldNames = oldExercises.map(e => e.name);
+  d.exercises = JSON.parse(JSON.stringify(editDraft));
+  const newNames = d.exercises.map(e => e.name);
+  if(oldNames.length === newNames.length) {
+    oldNames.forEach((oldName, i) => {
+      const newName = newNames[i];
+      if(oldName !== newName) {
+        Object.keys(state.history).forEach(k => {
+          if(k.endsWith(`-${oldName}`)) {
+            const newKey = k.slice(0, -oldName.length) + newName;
+            state.history[newKey] = state.history[k];
+            delete state.history[k];
+          }
+        });
+      }
+    });
+  }
+  const changed = JSON.stringify(oldExercises) !== JSON.stringify(d.exercises);
+  const type = d.k;
+  const futureSameType = state.schedule.filter(x => x.i > d.i && x.k === type);
+  if(changed && futureSameType.length > 0) {
+    const propagate = confirm(`Applicare le modifiche a tutte le schede ${type} future (${futureSameType.length})?`);
+    if(propagate) {
+      futureSameType.forEach(fd => {
+        fd.exercises = JSON.parse(JSON.stringify(d.exercises));
+      });
+    }
+  }
+  saveState(); isEditing = false; route();
 };
-
-window.addEx = () => { editDraft.push({ name: "Nuovo Esercizio", sets: "3x10", rest: "60s", desc: "", time: 5, track: true }); renderDayEdit(state.schedule.find(x => x.id === location.hash.slice(5))); };
-window.removeEx = (i) => { if(confirm("Rimuovere questo esercizio?")) { editDraft.splice(i, 1); renderDayEdit(state.schedule.find(x => x.id === location.hash.slice(5))); } };
-window.moveEx = (i, dir) => { if(i+dir < 0 || i+dir >= editDraft.length) return; const tmp = editDraft[i]; editDraft[i] = editDraft[i+dir]; editDraft[i+dir] = tmp; renderDayEdit(state.schedule.find(x => x.id === location.hash.slice(5))); };
+window.addEx = (dayId) => { editDraft.push({ name: "Nuovo Esercizio", sets: "3x10", rest: "60s", desc: "", time: 5, track: true }); const d = state.schedule.find(x => x.id === dayId); renderDayEdit(d); };
+window.removeEx = (i) => { if(confirm("Rimuovere questo esercizio?")) { editDraft.splice(i, 1); const hash = location.hash.slice(1); const id = hash.startsWith("edit-ex-") ? hash.slice(8) : hash.slice(4); const d = state.schedule.find(x => x.id === id); if(d) renderDayEdit(d); } };
+window.moveEx = (i, dir) => { if(i+dir < 0 || i+dir >= editDraft.length) return; const tmp = editDraft[i]; editDraft[i] = editDraft[i+dir]; editDraft[i+dir] = tmp; const hash = location.hash.slice(1); const id = hash.startsWith("edit-ex-") ? hash.slice(8) : hash.slice(4); const d = state.schedule.find(x => x.id === id); if(d) renderDayEdit(d); };
 
 window.toggleDone = (id) => { state.settings[`done-${id}`] = !state.settings[`done-${id}`]; saveState(); renderDay(id); };
 window.updateHistory = (dayId, exName, field, val) => {
   const key = `${dayId}-${exName}`;
   if(!state.history[key]) state.history[key] = { kg: "", feel: "", setsDone: null };
-  state.history[key][field] = field === 'kg' ? val : (field === 'setsDone' ? val === 'true' : val);
-  if(field === 'setsDone' && val === 'true') {
-    // Se chiude le serie, salva nel diario generale
-    const existing = state.globalWeights.find(w => w.name.toLowerCase() === exName.toLowerCase());
-    if(existing) { existing.kg = state.history[key].kg; existing.date = new Date().toLocaleDateString(); }
-    else state.globalWeights.push({ name: exName, kg: state.history[key].kg, date: new Date().toLocaleDateString() });
-    state.globalWeights.sort((a,b) => a.name.localeCompare(b.name));
+  state.history[key][field] = field === 'kg' ? val : (field === 'setsDone' ? val === true : val);
+  if(field === 'setsDone' && val === true) {
+    const kgVal = state.history[key].kg;
+    if(kgVal !== "" && kgVal !== undefined && kgVal !== null) {
+      const existing = state.globalWeights.find(w => w.name.toLowerCase() === exName.toLowerCase());
+      if(existing) { existing.kg = kgVal; existing.date = new Date().toLocaleDateString(); }
+      else state.globalWeights.push({ name: exName, kg: kgVal, date: new Date().toLocaleDateString() });
+      state.globalWeights.sort((a,b) => a.name.localeCompare(b.name));
+    }
   }
   saveState(); renderDay(dayId);
 };
-window.getDelta = (dayId, exName, currentKg) => {
-  if(!currentKg) return "";
-  const key = `${dayId}-${exName}`;
-  // Trova storico precedente
-  const prevs = Object.keys(state.history).filter(k => k.endsWith(`-${exName}`) && k !== key).map(k => ({ k, kg: num(state.history[k].kg), id: k.split('-')[0] }));
-  const past = prevs.filter(p => p.id < dayId && p.kg > 0).sort((a,b) => b.id.localeCompare(a.id));
-  if(!past.length) return "";
-  const diff = num(currentKg) - past[0].kg;
-  if(diff === 0) return "=";
-  return (diff > 0 ? "+" : "−") + nf(Math.abs(diff)) + " kg";
-};
 
-// --- TIMER ---
-let T = null, rem = 0, AC = null, Q = null;
-document.addEventListener("click", () => { try{ AC = AC || new(window.AudioContext||window.webkitAudioContext)(); AC.resume(); }catch(e){} });
-const beep = () => { try{ const o=AC.createOscillator(); o.frequency.value=880; o.connect(AC.destination); o.start(); o.stop(AC.currentTime+.35); }catch(e){} navigator.vibrate?.([200,100,300]); };
+/* ========= TIMER + SUONERIA NOTIFICA + VIBRAZIONE ========= */
+let T = null, rem = 0, AC = null;
+
+document.addEventListener("click", () => {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch(e){}
+});
+
+function tone(freq, start, dur, type="sine", gainVal=0.12) {
+  try {
+    if(!AC) return;
+    const o = AC.createOscillator();
+    const g = AC.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, AC.currentTime + start);
+    g.gain.linearRampToValueAtTime(gainVal, AC.currentTime + start + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + start + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(AC.currentTime + start);
+    o.stop(AC.currentTime + start + dur + 0.05);
+  } catch(e){}
+}
+
+function notifyEnd(text = "Timer terminato") {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "granted") {
+    try {
+      new Notification("BB Fitness", {
+        body: text,
+        icon: "logo.png",
+        badge: "logo.png",
+        silent: true,
+        tag: "bb-timer"
+      });
+    } catch(e){}
+  }
+}
+
+function askNotifyPermission() {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "default") {
+    Notification.requestPermission().catch(()=>{});
+  }
+}
+
+function beep(pattern = "end") {
+  const s = state.settings || {};
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === "suspended") AC.resume();
+  } catch(e){}
+  if (s.soundOn !== false) {
+    if (pattern === "phase") {
+      tone(880, 0, 0.18, "triangle");
+    } else {
+      tone(880, 0.00, 0.16, "sine");
+      tone(1175, 0.22, 0.16, "sine");
+      tone(1568, 0.44, 0.28, "sine", 0.14);
+    }
+  }
+  if (s.vibrateOn !== false && navigator.vibrate) {
+    if (pattern === "phase") navigator.vibrate(150);
+    else navigator.vibrate([250, 120, 250, 120, 400]);
+  }
+  if (pattern === "end" && s.notifyOn !== false) notifyEnd();
+}
+
 const fmt = s => pad(Math.floor(s/60))+":"+pad(s%60);
 
-function showDock() { dock.className = ""; }
+function renderDock() {
+  const timersHtml = (state.settings.timers || [30,60,90,120]).map(t => `<button onclick="startSimpleTimer(${t})">${t}s</button>`).join("");
+  dock.innerHTML = `
+    <div class="dock-in">
+      <span id="td">00:00</span>
+      <span id="tl"></span>
+      ${timersHtml}
+      <button onclick="startSimpleTimer(0)" style="color:var(--st);">Reset</button>
+    </div>
+  `;
+}
+function showDock() {
+  if(!dock.querySelector("#td")) renderDock();
+  dock.className = "";
+}
 function hideDock() { dock.className = "hid"; clearInterval(T); }
+
+window.startSimpleTimer = (sec) => {
+  showDock(); clearInterval(T);
+  askNotifyPermission();
+  const td = document.getElementById("td"), tl = document.getElementById("tl");
+  if(sec === 0) { td.textContent = "00:00"; tl.textContent = ""; hideDock(); return; }
+  rem = sec; td.textContent = fmt(rem); tl.textContent = "Timer";
+  T = setInterval(() => {
+    rem--; td.textContent = fmt(rem);
+    if(rem <= 0) { clearInterval(T); beep("end"); tl.textContent = "Finito!"; }
+  }, 1000);
+};
 
 window.startRunTimer = (type, key) => {
   showDock();
+  askNotifyPermission();
   const phases = [];
   if(type === "T") {
     phases.push(["Corsa", 360], ["Cammino", 60], ["Corsa", 360], ["Cammino", 60], ["Corsa", 360], ["Cammino", 60], ["Corsa finale", 240]);
   } else {
-    // Estrai dal default o dalla scheda
-    const d = state.schedule.find(x => x.k === "S3" && x.key === key);
+    const match = String(key).trim();
+    const d = state.schedule.find(x => x.k === "S3" && x.key === match);
     const ex = d?.exercises.find(e => e.isRun);
-    const match = ex?.desc.match(/(\d+) × \((\d+) min/);
-    if(match) {
-      const n = +match[1], r = +match[2];
+    const m = ex?.desc.match(/(\d+) × \((\d+) min/);
+    if(m) {
+      const n = +m[1], r = +m[2];
       for(let i=1; i<=n; i++) phases.push([`Corsa ${i}/${n}`, r*60], ["Cammino", 120]);
     } else { phases.push(["Corsa", 1200]); }
   }
@@ -594,51 +860,54 @@ window.startRunTimer = (type, key) => {
 function startPhase(ph) {
   clearInterval(T); let i = 0, end = Date.now() + ph[0][1]*1000;
   const td = document.getElementById("td"), tl = document.getElementById("tl");
+  if(!td || !tl) return;
   const updateUI = () => {
     tl.textContent = ph[i][0] + (ph[i+1] ? " → " + ph[i+1][0] : "");
     td.textContent = fmt(Math.max(0, Math.ceil((end - Date.now())/1000)));
   };
-  updateUI(); beep();
+  updateUI(); beep("phase");
   T = setInterval(() => {
     if(Date.now() >= end) {
       i++;
-      if(i >= ph.length) { clearInterval(T); tl.textContent = "Finito"; td.textContent = "00:00"; return; }
-      end = Date.now() + ph[i][1]*1000; beep(); updateUI();
+      if(i >= ph.length) { clearInterval(T); beep("end"); tl.textContent = "Finito"; td.textContent = "00:00"; return; }
+      end = Date.now() + ph[i][1]*1000; beep("phase"); updateUI();
     } else { updateUI(); }
   }, 250);
 }
 
-// --- ESERCIZI GENERALI (Global Weights) ---
+window.testTimerSound = () => {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch(e){}
+  beep("end");
+};
+
+/* ========= ESERCIZI GENERALI ========= */
 function renderWeights() {
   hideDock();
   let html = `
-    <div class="nav" style="margin-bottom:16px;">
+    <div class="nav" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
       <a href="#home" style="color:var(--primary); font-weight:800;">← Home</a>
-      <h2 style="font-size:16px;">Esercizi Generali per Peso</h2>
+      <h2 style="font-size:16px;">Esercizi Generali</h2>
     </div>
     <div class="hero" style="margin-bottom:16px; border-color:var(--border);">
-      <p class="mut" style="font-size:12px; margin:0;">Lista indipendente per tenere traccia dei tuoi massimali o carichi di riferimento. Ordinata automaticamente in ordine alfabetico.</p>
+      <p style="font-size:12px; color:var(--text-mut); margin:0;">Lista indipendente per tenere traccia dei tuoi massimali o carichi di riferimento. Ordinata automaticamente in ordine alfabetico.</p>
     </div>
-    <div style="margin-bottom: 80px;">
+    <div style="margin-bottom: 100px;">
   `;
-
   if(!state.globalWeights.length) {
-    html += `<p class="mut" style="text-align:center; margin-top:30px;">Nessun esercizio salvato. Completa una serie in scheda o aggiungine uno qui sotto.</p>`;
+    html += `<p style="text-align:center; margin-top:30px; color:var(--text-mut);">Nessun esercizio salvato. Completa una serie in scheda o aggiungine uno qui sotto.</p>`;
   } else {
     html += state.globalWeights.map((w, i) => `
       <div class="row" style="border-left-color:var(--primary); gap:10px;">
-        <input type="text" value="${w.name}" onchange="updateWeight(${i}, 'name', this.value)" style="flex:1; font-weight:700; border:none; background:transparent; padding:0;">
+        <input type="text" value="${esc(w.name)}" onchange="updateWeight(${i}, 'name', this.value)" style="flex:1; font-weight:700; border:none; background:transparent; padding:0;">
         <div style="display:flex; align-items:center; gap:4px;">
-          <input type="number" value="${w.kg}" onchange="updateWeight(${i}, 'kg', this.value)" placeholder="kg" style="width:65px; text-align:center; font-weight:800; color:var(--primary); border-color:var(--primary);">
+          <input type="number" value="${esc(w.kg)}" onchange="updateWeight(${i}, 'kg', this.value)" placeholder="kg" style="width:75px; text-align:center; font-weight:800; color:var(--primary); border-color:var(--primary);">
           <span style="font-size:12px; font-weight:800; color:var(--text-mut);">kg</span>
         </div>
-        <button class="icon-btn" onclick="deleteWeight(${i})" style="color:var(--st); border:none; width:30px; height:30px;">✕</button>
+        <button class="icon-btn" onclick="deleteWeight(${i})" style="color:var(--st); border:none; width:36px; height:36px;">✕</button>
       </div>
     `).join("");
   }
-
-  html += `
-    </div>
+  html += `</div>
     <button class="add-btn" onclick="addWeight()">+ Aggiungi Esercizio</button>
   `;
   app.innerHTML = html;
@@ -652,44 +921,70 @@ window.updateWeight = (i, field, val) => {
   saveState();
 };
 
-// --- IMPOSTAZIONI ---
+/* ========= IMPOSTAZIONI ========= */
 function renderSettings() {
   hideDock();
   let html = `
-    <div class="nav" style="margin-bottom:16px;">
+    <div class="nav" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
       <a href="#home" style="color:var(--primary); font-weight:800;">← Home</a>
       <h2 style="font-size:16px;">Impostazioni</h2>
     </div>
-    <div style="margin-bottom: 80px;">
-    
-    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px;">
-      <h3 style="margin-bottom:10px; font-size:14px; color:var(--primary);">Brand</h3>
-      <label style="font-size:12px; color:var(--text-mut);">Nome App</label>
-      <input type="text" value="${state.settings.brand}" onchange="state.settings.brand=this.value; saveState(); renderHeader();" style="margin-bottom:10px;">
-      <label style="font-size:12px; color:var(--text-mut);">Nome Palestra / Sottotitolo</label>
-      <input type="text" value="${state.settings.gym}" onchange="state.settings.gym=this.value; saveState(); renderHeader();">
+    <div style="margin-bottom: 100px;">
+
+    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px; background:var(--card); border:1px solid var(--border);">
+      <h3 style="margin-bottom:10px; font-size:14px; color:var(--primary);">Colore Neon</h3>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        ${Object.keys(NEON_COLORS).map(c => `
+          <button onclick="setNeon('${c}')" style="width:48px; height:48px; border-radius:50%; background:${NEON_COLORS[c].color}; border:3px solid ${state.settings.neonColor===c?'var(--text)':'transparent'}; box-shadow:0 0 18px ${NEON_COLORS[c].glow};"></button>
+        `).join("")}
+      </div>
     </div>
 
-    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px;">
+    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px; background:var(--card); border:1px solid var(--border);">
+      <h3 style="margin-bottom:10px; font-size:14px; color:var(--primary);">Brand</h3>
+      <label style="font-size:12px; color:var(--text-mut);">Nome App</label>
+      <input type="text" value="${esc(state.settings.brand)}" onchange="state.settings.brand=this.value; saveState(); renderHeader();" style="margin-bottom:10px;">
+      <label style="font-size:12px; color:var(--text-mut);">Nome Palestra / Sottotitolo</label>
+      <input type="text" value="${esc(state.settings.gym)}" onchange="state.settings.gym=this.value; saveState(); renderHeader();">
+    </div>
+
+    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px; background:var(--card); border:1px solid var(--border);">
       <h3 style="margin-bottom:10px; font-size:14px; color:var(--primary);">Timer Personalizzati</h3>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${state.settings.timers.map((t, i) => `
+        ${(state.settings.timers||[30,60,90,120]).map((t, i) => `
           <div style="display:flex; align-items:center; gap:4px;">
-            <input type="number" value="${t}" onchange="state.settings.timers[${i}]=+this.value; saveState();" style="width:60px; text-align:center;">
+            <input type="number" value="${t}" onchange="state.settings.timers[${i}]=+this.value; saveState(); renderDock();" style="width:70px; text-align:center;">
             <span style="font-size:12px;">sec</span>
           </div>
         `).join("")}
       </div>
     </div>
 
-    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px;">
+    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px; background:var(--card); border:1px solid var(--border);">
+      <h3 style="margin-bottom:10px; font-size:14px; color:var(--primary);">Suoneria Timer</h3>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; min-height:44px; cursor:pointer;">
+        <span>Suono</span>
+        <input type="checkbox" ${state.settings.soundOn!==false?'checked':''} onchange="state.settings.soundOn=this.checked; saveState();" style="width:auto; accent-color: var(--primary);">
+      </label>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; min-height:44px; cursor:pointer;">
+        <span>Vibrazione</span>
+        <input type="checkbox" ${state.settings.vibrateOn!==false?'checked':''} onchange="state.settings.vibrateOn=this.checked; saveState();" style="width:auto; accent-color: var(--primary);">
+      </label>
+      <label style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; min-height:44px; cursor:pointer;">
+        <span>Notifica di sistema</span>
+        <input type="checkbox" ${state.settings.notifyOn!==false?'checked':''} onchange="state.settings.notifyOn=this.checked; saveState(); askNotifyPermission();" style="width:auto; accent-color: var(--primary);">
+      </label>
+      <button class="btn o sm" onclick="testTimerSound()" style="width:100%; margin-top:10px;">🔔 Prova suono</button>
+    </div>
+
+    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px; background:var(--card); border:1px solid var(--border);">
       <h3 style="margin-bottom:10px; font-size:14px; color:var(--primary);">Dati e Backup</h3>
       <p style="font-size:12px; color:var(--text-mut); margin-bottom:10px;">Salva un file di backup per non perdere la scheda modificata e i carichi.</p>
       <button class="btn sm" onclick="exportData()">Esporta Backup</button>
       <label class="btn o sm" style="cursor:pointer;">Importa <input type="file" accept=".json" onchange="importData(this)" style="display:none;"></label>
     </div>
 
-    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px; border-color:var(--st);">
+    <div class="card" style="padding:16px; border-radius:12px; margin-bottom:16px; background:var(--card); border:1px solid var(--st);">
       <h3 style="margin-bottom:10px; font-size:14px; color:var(--st);">Zona Pericolo</h3>
       <p style="font-size:12px; color:var(--text-mut); margin-bottom:10px;">Ripristina la scheda originale (perderai tutte le modifiche e i carichi salvati).</p>
       <button class="btn o" style="color:var(--st); border-color:var(--st);" onclick="resetAll()">Ripristina Tutto</button>
@@ -700,6 +995,7 @@ function renderSettings() {
   app.innerHTML = html;
 }
 
+window.setNeon = (c) => { state.settings.neonColor = c; saveState(); applyNeon(c); renderSettings(); };
 window.exportData = () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `BB_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
@@ -717,18 +1013,40 @@ window.importData = (input) => {
   r.readAsText(input.files[0]);
 };
 window.resetAll = () => {
-  if(confirm("Sei sicuro? Verrà ripristinata la scheda originale di Brandon e perderai tutte le modifiche.")) {
+  if(confirm("Sei sicuro? Verrà ripristinata la scheda originale e perderai tutte le modifiche e i carichi.")) {
     localStorage.removeItem("gt-state-v2");
     location.reload();
   }
 };
 
-// --- STAMPA (PDF) ---
+function addNewCycle() {
+  if(!confirm("Aggiungere un nuovo ciclo di 25 giorni in coda alla scheda esistente?")) return;
+  const lastDay = state.schedule[state.schedule.length - 1];
+  if(!lastDay) return;
+  const [dd, mm] = lastDay.key.split("/").map(Number);
+  const lastDate = new Date(2026, mm - 1, dd);
+  const WD = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+  const startIndex = state.schedule.length;
+  DEFAULT_SEQ.forEach((k, i) => {
+    const date = new Date(lastDate);
+    date.setDate(date.getDate() + i + 1);
+    const ddd = pad(date.getDate());
+    const mmm = pad(date.getMonth() + 1);
+    const key = ddd + "/" + mmm;
+    const day = { i: startIndex + i, k, key, id: "d-" + ddd + "-" + mmm, wd: WD[date.getDay()], customExercises: null };
+    const template = state.schedule.find(x => x.k === k);
+    day.exercises = template ? JSON.parse(JSON.stringify(template.exercises)) : getBaseEx(k, key);
+    state.schedule.push(day);
+  });
+  saveState();
+  alert("Nuovo ciclo aggiunto!");
+  route();
+}
+
 function generatePrint(week) {
   const startIdx = (week - 1) * 7;
   const daysToPrint = state.schedule.slice(startIdx, startIdx + 7);
   const cont = document.getElementById("print-container");
-  
   let html = "";
   daysToPrint.forEach(d => {
     const s = SES[d.k];
@@ -736,91 +1054,53 @@ function generatePrint(week) {
       <div class="print-page">
         <div class="print-header">
           <div>
-            <div class="print-title">${state.settings.brand}</div>
-            <div class="print-sub">${state.settings.gym} · ${d.wd} ${d.key}</div>
+            <div class="print-title">${esc(state.settings.brand)}</div>
+            <div class="print-sub">${esc(state.settings.gym)} · ${esc(d.wd)} ${esc(d.key)}</div>
           </div>
-          <img src="logo.png" class="print-logo" onerror="this.style.display='none'">
+          <img src="logo.png" class="print-logo neon-logo" onerror="this.style.display='none'">
         </div>
-        <h2 style="font-size:14pt; margin-bottom:10px;">${s[0]} (${s[1]})</h2>
+        <h2 style="font-size:14pt; margin-bottom:10px;">${esc(s[0])} (${esc(s[1])})</h2>
         <table class="print-table">
-          <thead>
-            <tr>
-              <th style="width:40%;">Esercizio</th>
-              <th style="width:30%;">Serie / Rip / Rec</th>
-              <th style="width:15%;">Kg</th>
-              <th style="width:15%;">Fatto ✓</th>
-            </tr>
-          </thead>
+          <thead><tr><th style="width:40%;">Esercizio</th><th style="width:30%;">Serie / Rip / Rec</th><th style="width:15%;">Kg</th><th style="width:15%;">Fatto ✓</th></tr></thead>
           <tbody>
     `;
-    
-    d.exercises.forEach(ex => {
-      html += `
-        <tr>
-          <td><strong>${ex.name}</strong><br><small>${ex.desc || ""}</small></td>
-          <td>${ex.sets || "-"} ${ex.rest ? "· rec "+ex.rest : ""}</td>
-          <td style="height:30px;"></td>
-          <td></td>
-        </tr>
-      `;
+    (d.exercises || []).forEach(ex => {
+      html += `<tr><td><strong>${esc(ex.name)}</strong><br><small>${esc(ex.desc || "")}</small></td><td>${esc(ex.sets || "-")} ${ex.rest ? "· rec "+esc(ex.rest) : ""}</td><td style="height:30px;"></td><td></td></tr>`;
     });
-    
-    html += `
-          </tbody>
-        </table>
-        <div class="print-notes">
-          <strong>Note della giornata:</strong>
-        </div>
-      </div>
-    `;
+    html += `</tbody></table><div class="print-notes"><strong>Note della giornata:</strong></div></div>`;
   });
-
   cont.innerHTML = html;
   window.print();
 }
 
-// --- ROUTING ---
 function route() {
   renderHeader();
   const hash = location.hash.slice(1);
-  
   if(hash.startsWith("day-")) { renderDay(hash.slice(4)); }
+  else if(hash.startsWith("edit-ex-")) {
+    const id = hash.slice(8);
+    const d = state.schedule.find(x => x.id === id) || editDraft?.find(x => x.id === id);
+    if(d) {
+      isEditing = true;
+      if(!editDraft) editDraft = JSON.parse(JSON.stringify(d.exercises || []));
+      renderDayEdit(d);
+    } else route();
+  }
   else if(hash === "weights") { renderWeights(); }
   else if(hash === "settings") { renderSettings(); }
   else { renderHome(); }
 }
 
-// --- EVENTI GLOBALI HEADER ---
 document.getElementById("btn-weights").onclick = () => { isEditing = false; location.hash = "weights"; };
 document.getElementById("btn-settings").onclick = () => { isEditing = false; location.hash = "settings"; };
 
-// --- TIMER DOCK ---
-function renderDock() {
-  const timersHtml = state.settings.timers.map(t => `<button onclick="startSimpleTimer(${t})">${t}s</button>`).join("");
-  dock.innerHTML = `
-    <div class="dock-in">
-      <span id="td">00:00</span>
-      <span id="tl"></span>
-      ${timersHtml}
-      <button onclick="startSimpleTimer(0)" style="color:var(--st);">Reset</button>
-    </div>
-  `;
-}
-window.startSimpleTimer = (sec) => {
-  showDock(); clearInterval(T);
-  const td = document.getElementById("td"), tl = document.getElementById("tl");
-  if(sec === 0) { td.textContent = "00:00"; tl.textContent = ""; hideDock(); return; }
-  rem = sec; td.textContent = fmt(rem); tl.textContent = "Timer";
-  T = setInterval(() => {
-    rem--; td.textContent = fmt(rem);
-    if(rem <= 0) { clearInterval(T); beep(); tl.textContent = "Finito!"; }
-  }, 1000);
-};
-
-// Init
 renderHeader();
 route();
 addEventListener("hashchange", route);
+
+if('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
 </script>
 </body>
 </html>
